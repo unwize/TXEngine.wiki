@@ -4,7 +4,7 @@ The Conversation System is TXEngine's primary tool for allowing game designers t
 
 Each TXEngine Conversation is composed of one or more *Layers*. Each Layer is then composed of one or more *Module*. A Conversation functions by jumping from one Module in a Layer to another Module in the next layer. This continues until the Player reaches an End Module or a module in the last Layer. When the player reaches a Module, all Events attached to the Module are executed.
 
-![Conversation Example Diagram](https://i.imgur.com/CzJ1soZ.png)
+![Conversation Example Diagram](https://i.imgur.com/teVyckw.png)
 
 ## Conversation Layers
 
