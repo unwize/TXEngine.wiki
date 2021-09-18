@@ -1,5 +1,7 @@
 # The Combat System
 
+*This page is under construction and subject to frequent change*
+
 TXEngine's Combat System is turn-based. Combat is highly configurable and supports a wide variety of effects.
 
 ## Defining the Components of Combat
