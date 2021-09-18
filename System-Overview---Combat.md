@@ -4,6 +4,8 @@ TXEngine's Combat System is turn-based. Combat is highly configurable and suppor
 
 ## Defining the Components of Combat
 
+There are several conceptual components that integral to TXEngine's Combat. Here we will go over the most important two.
+
 ### Combat Entities - The Participants of Combat
 
 All participants in Combat are known as *Combat Entities*. A Combat Entity has the following properties:
@@ -39,15 +41,16 @@ A Combat Effect has the following properties:
 
 A Combat Effect with a duration of -1 lasts indefinitely, while a Combat Effect with a duration greater than 0 may only trigger that many times before it is removed from the its owner.
 
-### Assigning and Triggering Combat Effects
+## Understanding the Flow of Combat
 
-Combat Effects can only be applied to a Combat Entity in two ways:
-- If the entity is a target of an Ability
-- If the entity is wearing equipment that contains a Combat Effect
+There is a deterministic ordering to the way things happen in Combat. At the macro scale:
 
-When a Combat Effect is *applied*, it is stored inside the Combat Entity's data. That entity is then-on known as that Combat Effect's owner. During Combat Entity's turn, all Combat Effects that it owns are executed when the appropriate Turn Phase is reached. After a Combat Effect is triggered, it is checked to see if it has triggered its maximum number of times. If said Combat Effect has reached its maximum number of triggers, it is removed from its owner.
+1. Start of Turn Cycle
+2. Determine Turn Order
+3. Execute Turns
+4. Go to Step 1
 
-Note that an Ability *only* applies its Combat Effects to the target(s) of the ability. An Ability cannot apply its Combat Effects to its caster and some other specific target. For example, any Ability that has a target mode of "single hostile" will only ever apply Combat Effects to the hostile entity it targets, never to its caster.
+Lets get into more detail.
 
 ### The Turn Cycle
 
@@ -72,4 +75,16 @@ The Action Phase is the most important Phase in Combat. Unlike any other Phase, 
 Note that no Combat Effects, even if assigned, will trigger during the Action phase.
 
 After making a choice as to what to do during the Action phase, the choice is then immediately executed. Any Ability selected is performed, and any Item selected is used.
+
+
+### Assigning and Triggering Combat Effects
+
+Combat Effects can only be applied to a Combat Entity in two ways:
+- If the entity is a target of an Ability
+- If the entity is wearing equipment that contains a Combat Effect
+
+When a Combat Effect is *applied*, it is stored inside the Combat Entity's data. That entity is then-on known as that Combat Effect's owner. During Combat Entity's turn, all Combat Effects that it owns are executed when the appropriate Turn Phase is reached. After a Combat Effect is triggered, it is checked to see if it has triggered its maximum number of times. If said Combat Effect has reached its maximum number of triggers, it is removed from its owner.
+
+Note that an Ability *only* applies its Combat Effects to the target(s) of the ability. An Ability cannot apply its Combat Effects to its caster and some other specific target. For example, any Ability that has a target mode of "single hostile" will only ever apply Combat Effects to the hostile entity it targets, never to its caster.
+
 
