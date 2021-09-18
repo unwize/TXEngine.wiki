@@ -1,12 +1,10 @@
 # The Combat System
 
-TXEngine's Combat System is turn-based. Combat is highly configurable and supports a wide variety of 
+TXEngine's Combat System is turn-based. Combat is highly configurable and supports a wide variety of effects.
 
-## Defining Combat
+## Defining the Components of Combat
 
-Combat is built upon several layers. Lets start with Combat Entities.
-
-## Participants
+### Combat Entities - The Participants of Combat
 
 All participants in Combat are known as *Combat Entities*. A Combat Entity has the following properties:
 - A name
@@ -27,31 +25,9 @@ Combat must contain:
 
 Combat may also optionally contain one or more friendly Combat Entity.
 
-## The Turn Cycle
+### Combat Effects
 
-Combat is an infinite loop that only terminates when at least one End Condition is met. The default End Condition is:
-- Win: All hostile entities are dead
-- Loss: The player is dead
-
-Combat is sub-divided into *turn cycles*. Each turn cycle is further sub-divided into *turns*. The ordering of a turn cycle's turns is determined by the relative speeds of all Combat Entities participating in Combat. The Combat Entity with the highest speed goes first, while the Combat Entity with the lowest speed goes last.
-
-## Turn Composition
-
-Each turn is divided up into a discrete set of Phases. While these phases may be altered, the default ordering of the phases is:
-
-- Turn Start Phase, Pre-Action Phase, Action Phase, Post-Action Phase, End-of-Turn Phase
-
-Phases are *very important* to the way Combat Functions, as they control the timing for the execution of Combat Effects. A Combat Effect is *triggered* when the entity it's applied to (also known as that Combat Effect's *owner*) passes through a phase. For example, a Combat Effect with a *trigger phase* of Pre-Action executes when its owner reaches the Pre-Action phase during their turn. 
-
-## The Action Phase
-
-The Action Phase is the most important Phase in Combat. Unlike any other Phase, the Action Phase is the one where each Combat Entity must choose what it wants to do during its turn. A Combat Entity may choose to use an Item, or use an Ability. If a Combat Entity cannot do either, its turn will simply be skipped. TXEngine supplies a built-in NPC AI.
-
-After making a choice as to what to do during the Action phase, the choice is then immediately executed. Any Ability selected is performed, and any Item selected is used.
-
-## Defining Combat Effects
-
-Combat Effects have been mentioned several times thusfar, but never clearly defined. TXEngine's Combat System makes extensive use of Combat Effects. These effects are used to simulate a variety of in-game scenarios such as being burned, poisoned, or healed. Combat Effects are highly configurable and very flexible. There are even Combat Effects that can add or remove Combat Phases from a Combat Entity's turn!
+TXEngine's Combat System makes extensive use of Combat Effects. These effects are used to simulate a variety of in-game scenarios such as being burned, poisoned, or healed. Combat Effects are highly configurable and very flexible. There are even Combat Effects that can add or remove Combat Phases from a Combat Entity's turn!
 
 A Combat Effect has the following properties:
 - A trigger message
@@ -63,7 +39,7 @@ A Combat Effect has the following properties:
 
 A Combat Effect with a duration of -1 lasts indefinitely, while a Combat Effect with a duration greater than 0 may only trigger that many times before it is removed from the its owner.
 
-## Assigning and Triggering Combat Effects
+### Assigning and Triggering Combat Effects
 
 Combat Effects can only be applied to a Combat Entity in two ways:
 - If the entity is a target of an Ability
@@ -72,3 +48,28 @@ Combat Effects can only be applied to a Combat Entity in two ways:
 When a Combat Effect is *applied*, it is stored inside the Combat Entity's data. That entity is then-on known as that Combat Effect's owner. During Combat Entity's turn, all Combat Effects that it owns are executed when the appropriate Turn Phase is reached. After a Combat Effect is triggered, it is checked to see if it has triggered its maximum number of times. If said Combat Effect has reached its maximum number of triggers, it is removed from its owner.
 
 Note that an Ability *only* applies its Combat Effects to the target(s) of the ability. An Ability cannot apply its Combat Effects to its caster and some other specific target. For example, any Ability that has a target mode of "single hostile" will only ever apply Combat Effects to the hostile entity it targets, never to its caster.
+
+### The Turn Cycle
+
+Combat is an infinite loop that only terminates when at least one End Condition is met. The default End Condition is:
+- Win: All hostile entities are dead
+- Loss: The player is dead
+
+Combat is sub-divided into *turn cycles*. Each turn cycle is further sub-divided into *turns*. The ordering of a turn cycle's turns is determined by the relative speeds of all Combat Entities participating in Combat. The Combat Entity with the highest speed goes first, while the Combat Entity with the lowest speed goes last.
+
+### Turn Composition
+
+Each turn is divided up into a discrete set of Phases. While these phases may be altered, the default ordering of the phases is:
+
+- Turn Start Phase, Pre-Action Phase, Action Phase, Post-Action Phase, End-of-Turn Phase
+
+Phases are *very important* to the way Combat Functions, as they control the timing for the execution of Combat Effects. A Combat Effect is *triggered* when the entity it's applied to (also known as that Combat Effect's *owner*) passes through a phase. For example, a Combat Effect with a *trigger phase* of Pre-Action executes when its owner reaches the Pre-Action phase during their turn. 
+
+### The Action Phase
+
+The Action Phase is the most important Phase in Combat. Unlike any other Phase, the Action Phase is the one where each Combat Entity must choose what it wants to do during its turn. A Combat Entity may choose to use an Item, or use an Ability. If a Combat Entity cannot do either, its turn will simply be skipped. TXEngine supplies a built-in NPC AI.
+
+Note that no Combat Effects, even if assigned, will trigger during the Action phase.
+
+After making a choice as to what to do during the Action phase, the choice is then immediately executed. Any Ability selected is performed, and any Item selected is used.
+
