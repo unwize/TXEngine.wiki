@@ -6,7 +6,7 @@ The current list of *Systems* is:
 
 - [Ability](https://github.com/SlappedWithSilence/TXEngine/wiki/System-Overview---Ability#the-ability-system)
    - Abilities are a core component of Combat. They allow the caster to deal damage and apply Effects to the targets.
-- Combat
+- [Combat](https://github.com/SlappedWithSilence/TXEngine/wiki/System-Overview---Combat)
     - The Combat System supports turn-based, multi-entity combat. For more information about Combat and how it works, please visit the Combat System page.
 - Conversation
     - The Conversation System supports conditionally-branching conversations. Any stage in a Conversation may trigger any number of Events.
