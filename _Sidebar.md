@@ -1,6 +1,6 @@
 # JSON Formatting Guide
 
-- Abilities
+- [Abilities](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-an-Ability)
 - Combat Entities
 - Combat Resources
 - Conversations
