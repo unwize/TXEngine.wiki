@@ -8,9 +8,9 @@ The current list of *Systems* is:
    - Abilities are a core component of Combat. They allow the caster to deal damage and apply Effects to the targets.
 - [Combat](https://github.com/SlappedWithSilence/TXEngine/wiki/System-Overview---Combat)
     - The Combat System supports turn-based, multi-entity combat. For more information about Combat and how it works, please visit the Combat System page.
-- Conversation
+- [Conversation](https://github.com/SlappedWithSilence/TXEngine/wiki/System-Overview---Conversation)
     - The Conversation System supports conditionally-branching conversations. Any stage in a Conversation may trigger any number of Events.
-- Crafting
+- [Crafting](https://github.com/SlappedWithSilence/TXEngine/wiki/System-Overview---Crafting)
     - TXEngine supports a full-fledged Crating System. A *Recipe* accepts one or more *ingredients* and produces one or more *products*.
 - Event
     - The Event system allows game designers to trigger any number of useful in-game occurrences such as giving the player an item, restoring health, or setting a Flag.
