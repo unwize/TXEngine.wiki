@@ -23,3 +23,6 @@ An Ability has the following properties:
 The Ability System allows Combat Entities to "learn" any number of Abilities. These Abilities may be learned regardless of whether the Combat Entity learning it meets the Ability's Requirements.
 
 It is possible for a Combat Entity to learn an ability temporarily by equipping an Item. When the Item is unequipped, the Ability is "unlearned".
+
+## Combat Effects
+
