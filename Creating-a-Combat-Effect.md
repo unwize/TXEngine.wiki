@@ -3,11 +3,17 @@ Combat Effects are integral to designing comprehensive Abilities.
 The following Combat Effects are available for use:
 
 - Add Phase Effect
+    - When triggered, this effect adds a specific phase to the current turn.
 - Dispel Combat Effect
+    - When triggered, this effect removes all other Effects of a given class.
 - Flat Resource Effect
+    - When triggered, this effect increases or decreases a specific combat resource by a given amount
 - Level Resource Effect
+    - When triggered, this effect alters a combat resource proportional to the player's level
 - Proportional Resource Effect
+    - When triggered, this effect increases or decreases a combat resource's by a percentage of its maximum value
 - Remove Phase Effect
+    - When triggered, this effect removes a specific phase from the current turn.
 
 ## Defining a Combat Effects
 
@@ -25,3 +31,70 @@ Combat Effects have the following properties:
     - The message to be printed whenever this effect reaches its maximum number of triggers.
 - `properties` (Array)
     - An array of strings. The contents of this array will vary from Combat Effect to Combat Effect. For more information, refer to the wiki entry of the specific Combat Effect you'd like to implement.
+
+Now that you know which effects are available, and what each of their fields do, lets view some examples and learn how to make your own.
+
+## Examples
+
+If you'd like to increase an entity's Health by 10% for three turns, you would use a Proportional Resource Effect.
+
+      {
+          "class_name" : "ProportionalResourceEffect",
+          "duration"  : 3,
+          "trigger_phase" : "PRE_ACTION",
+          "trigger_message" : "{OWNER} had 10% of its Health Restored.",
+          "cleanup_message" : "",
+          "properties": ["Health", "0.10"]
+       }
+
+Notice how we set `duration` to 3. This means that this Combat Effect can trigger up to 3 times before it is removed.
+
+To decrease an entity's Mana by 50% for a single turn, you could use an effect like this:
+
+       {
+          "class_name" : "ProportionalResourceEffect",
+          "duration"  : 1,
+          "trigger_phase" : "PRE_ACTION",
+          "trigger_message" : "{OWNER} lost 50% of its health!",
+          "cleanup_message" : "",
+          "properties": ["Health", "-0.50"]
+       }
+
+Note that this doesn't reduce Health by 50% of its *current* value, it reduces it by 50% of its *max* value. So, if you had 31/100 Health, this effect would end up performing the following calculation:
+
+31 + (100 * -0.50) = 31 - 50 = -19. Since Combat Resources cannot have negative values, Health is then set to 0.  
+
+***
+
+Say you want to create a Combat Effect that simulates a burn. One way of doing this would be to hurt the owner of the Combat Effect by 10 Health every turn. Flat Resource Effect is the perfect fit for this situation. Here's an example:
+
+     {
+          "class_name" : "FlatResourceEffect",
+          "duration"  : 5,
+          "trigger_phase" : "PRE_ACTION",
+          "trigger_message" : "{OWNER} is hurt by its burn!",
+          "cleanup_message" : "{OWNER}" is no longer burned.,
+          "properties": ["Health", "-10"]
+      }
+
+This effect triggers during its owner's Pre-Action phase for five turns, reducing its owner's Health by 10 each time it triggers.
+
+
+***
+
+Perhaps you've created an Ability that stuns its target. You can accomplish this by giving the Ability a Remove Phase Effect.
+
+    {
+          "class_name" : "RemovePhaseEffect",
+          "duration"  : 1,
+          "trigger_phase" : "TURN_START",
+          "trigger_message" : "{OWNER} is stunned and cannot act!",
+          "cleanup_message" : "{OWNER} is no longer stunned!",
+          "properties": ["ACTION"]
+     }
+
+Notice that is Combat Effect skips its owner's Action Phase.
+
+This effect triggers one time. It removes the Action phase from its owner's turn. This means that the turn this effect triggers, its owner cannot make a choice for what to do during its turn--effectively what being stunned would do.
+
+NOTE that in order for this to work, the effect has to trigger *before* the Action phase--after all, removing the phase after you've passed through it would not accomplish anything.
