@@ -19,6 +19,8 @@ Creating an ability is simple. Here are the required JSON fields:
     - The resource_cost array may only contain strings. 
     - All Strings in the resource_cost array must be formatted specifically like so `"<resource_name>,<quantity>"` without the <>. For example, `"Health,50"`.
 
+Note that these fields may appear in any order within the actual JSON object.
+
 ## Examples
 
 Here are some examples for how to write an Ability using JSON. These examples demonstrate the basics of how to design a simple Ability.
