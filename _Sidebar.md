@@ -5,7 +5,7 @@
 
 - [Abilities](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-an-Ability)
 - [Combat Effects](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Combat-Effect)
-- Combat Entities
+- [Combat Entities](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Combat-Entity)
 - Combat Resources
 - Conversations
 - Items
