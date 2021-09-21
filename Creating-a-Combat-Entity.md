@@ -20,3 +20,72 @@ Creating Combat Entities is not very hard--unlike Abilities, they don't contain 
     - Must be positive.
 - level (int)
     - Must be greater than zero.
+
+## Examples
+
+Here are some examples for JSON Combat Entities. We'll start with something simple.
+
+### Basic Entities - Slimes
+
+Small Blue Slime is a simple Combat Entity that knows two Abilities. It has an empty inventory, no equipment, and an XP yield of 20.
+
+    {
+      "id" : 2,
+      "name" : "Small Blue Slime",
+      "opening_dialog" : "*plop*",
+      "closing_dialog" : "",
+      "inventory" : []
+      "equipment_ids" : [],
+      "combat_xp_yield"  : 20,
+      "resources" : ["Health,30", "Stamina,30", "Mana,5"],
+      "abilities" : ["Bounce", "Water Shot"],
+      "speed" : 2,
+      "level" : 1
+    }
+
+Note that a Combat Entity that doesn't know any Abilities will simply have its turn skipped.
+
+
+***
+
+Here's a slightly more complex Combat Entity. This entity has a series of items in its inventory.  
+
+    {
+      "id" : 1,
+      "name" : "Frank, Mastermind in the Coil",
+      "opening_dialog" : "Mwleh, Charlie, I gotta go to the playground, don't follow me!",
+      "closing_dialog" : "It's Saturday coming up, kids are gonna be here!",
+      "inventory"        : ["1,13", "2,6", "3,7", "4,3", "5,2"],
+      "equipment_ids"        : [],
+      "combat_xp_yield" : 69,
+      "resources" : ["Health,55", "Stamina,30", "Mana,200"],
+      "abilities" : ["Dupe", "Bomb-Threat"],
+      "speed" : 2,
+      "level" : 30
+    }
+
+Say we have created a series of equipment and would like to create a Combat Entity that uses then.
+
+`Iron Leggings` (id 12)
+
+`Iron Helm`     (id 13)
+
+`Steel Mace`    (id 14)
+
+`Mithril Boots` (id 15)
+
+Here is what a Combat Entity looks like when it is wearing that equipment
+
+    {
+      "id" : 5,
+      "name" : "Runescape Noob",
+      "opening_dialog" : "Why can't I equip a Rune Plate Mail?",
+      "closing_dialog" : "Thats not fair!",
+      "inventory"        : [],
+      "equipment_ids"        : [12, 13, 14, 15],
+      "combat_xp_yield" : 69,
+      "resources" : ["Health,55", "Stamina,30", "Mana,200"],
+      "abilities" : ["Trim", "Complain"],
+      "speed" : 0,
+      "level" : 28
+    }
