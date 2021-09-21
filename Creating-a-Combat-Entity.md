@@ -89,3 +89,5 @@ Here is what a Combat Entity looks like when it is wearing that equipment
       "speed" : 0,
       "level" : 28
     }
+
+You can put the equipment IDs in any order you want. If you put more than one equipment of the same slot type in the `equipment_ids` array, only the last one of that type will be equipped.
