@@ -1,3 +1,6 @@
+# Getting Started
+- [Systems Overview](https://github.com/SlappedWithSilence/TXEngine/wiki/System-Design)
+
 # JSON Formatting Guide
 
 - [Abilities](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-an-Ability)
