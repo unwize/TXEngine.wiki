@@ -12,7 +12,7 @@ The current list of *Systems* is:
     - The Conversation System supports conditionally-branching conversations. Any stage in a Conversation may trigger any number of Events.
 - [Crafting](https://github.com/SlappedWithSilence/TXEngine/wiki/System-Overview---Crafting)
     - TXEngine supports a full-fledged Crating System. A *Recipe* accepts one or more *ingredients* and produces one or more *products*.
-- Event
+- [Event](https://github.com/SlappedWithSilence/TXEngine/wiki/System-Overview---Event)
     - The Event system allows game designers to trigger any number of useful in-game occurrences such as giving the player an item, restoring health, or setting a Flag.
 - Flag
     - The Flag system is pretty bare-bones; it allows a designer to set an arbitrary collection of flags and read them. Many other Systems make use of the Flag System.
