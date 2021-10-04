@@ -100,4 +100,4 @@ This effect triggers one time. It removes the Action phase from its owner's turn
 
 NOTE that in order for this to work, the effect has to trigger *before* the Action phase--after all, removing the phase after you've passed through it would not accomplish anything.
 
-#Add Phase Effect
+# Add Phase Effect
