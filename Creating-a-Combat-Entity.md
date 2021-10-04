@@ -6,7 +6,7 @@ Creating Combat Entities is not very hard--unlike Abilities, they don't contain 
     - The ID of the Combat Entity. This must be unique.
 - `name` (String)
 - `resources` (Array)
-    - An array of Strings. These strings should be formatted as a String-int pair. These values correspond to Resource Name-Resource Max. For example, if the resource was Health and had a maximum value of 100, the String would be "Health,100".
+    - An array of Strings. These strings should be formatted as a String-int pair. These values correspond to Resource Name-Resource Max. For example, if the resource was Health and had a maximum value of 100, the String would be `"Health,100"`.
 - `abilities` (Array)
 
 ### Optional Properties
