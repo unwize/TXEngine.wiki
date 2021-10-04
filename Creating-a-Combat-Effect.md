@@ -22,7 +22,8 @@ Combat Effects are integral to designing comprehensive Abilities.
 - `duration` (int) (`-1`)
     - The number of turns that the Combat Effect should trigger before being removed. If you want the Combat Effect to last forever, set this value to `-1`.
 - `trigger_phase` (String) (`Post-Action`)
-    - The phase in which this Effect should trigger on its owner's turn. `Turn Start` `Pre-Action` `Action` `Post-Action` `End-of-Turn`
+    - The phase in which this Effect should trigger on its owner's turn. 
+    - Available phase options are: `Turn Start` `Pre-Action` `Action` `Post-Action` `End-of-Turn`
 - `trigger_message` (String) (`""`)
     - The message to be printed whenever this effect triggers
 - `cleanup_message` (String) (`""`)
