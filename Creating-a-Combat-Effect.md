@@ -18,7 +18,7 @@ Combat Effects are integral to designing comprehensive Abilities.
 ## Combat Effect Properties
 
 - `class_name` (String)
-    - The type of Combat Effect you're creating. Note that you may not include spaces in this field. Example: `DispelCombatEffect`.
+    - The type of Combat Effect you're creating. Note that you may not include spaces in this field. For example `DispelCombatEffect`.
 - `duration` (int) (`-1`)
     - The number of turns that the Combat Effect should trigger before being removed. If you want the Combat Effect to last forever, set this value to `-1`.
 - `trigger_phase` (String) (`POST_ACTION`)
