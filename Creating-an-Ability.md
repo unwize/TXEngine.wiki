@@ -10,6 +10,10 @@ Creating an ability is simple. Here are the required JSON fields:
 - `use_text` (String)
     - The text that is printed in Combat when the Ability is used
     - use_text strings have some special formatting available. For example, if you would like to include the name of the entity that is casting the Ability in the use text, simply put `{CASTER}`  there. Similarly, if you would like to place the target's name in the use text, you can put `{TARGET}` into your `use_text` field.
+
+
+Here are the optional JSON fields:
+
 - `damage` (int)
 - `effects` (array)
     - The effects array many only contain Combat Effect elements. For more information on how to write a Combat Effect with JSON, see here.
