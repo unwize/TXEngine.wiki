@@ -26,6 +26,8 @@ Creating Combat Entities is not very hard--unlike Abilities, they don't contain 
 - `level` (int) (`1`)
     - Must be greater than zero.
 
+Note that these fields may appear in any order within the actual JSON object.
+
 ## Examples
 
 Here are some examples for JSON Combat Entities. We'll start with something simple.
