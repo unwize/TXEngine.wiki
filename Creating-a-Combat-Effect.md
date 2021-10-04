@@ -2,18 +2,18 @@ Combat Effects are integral to designing comprehensive Abilities.
 
 The following Combat Effects are available for use:
 
-- Add Phase Effect
+- `AddPhaseEffect`
     - When triggered, this effect adds a specific phase to the current turn.
-- Dispel Combat Effect
-    - When triggered, this effect removes all other Effects of a given class.
-- Flat Resource Effect
-    - When triggered, this effect increases or decreases a specific combat resource by a given amount
-- Level Resource Effect
-    - When triggered, this effect alters a combat resource proportional to the player's level
-- Proportional Resource Effect
-    - When triggered, this effect increases or decreases a combat resource's by a percentage of its maximum value
-- Remove Phase Effect
+- `RemovePhaseEffect`
     - When triggered, this effect removes a specific phase from the current turn.
+- `DispelCombatEffect`
+    - When triggered, this effect removes all other Effects of a given class.
+- `FlatResourceEffect`
+    - When triggered, this effect increases or decreases a combat resource by the given amount
+- `LevelResourceEffect`
+    - When triggered, this effect increases or decreases a combat resource proportional to the player's level
+- `ProportionalResourceEffect`
+    - When triggered, this effect increases or decreases a combat resource by a percentage of its maximum value
 
 ## Defining a Combat Effects
 
