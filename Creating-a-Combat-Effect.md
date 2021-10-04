@@ -2,17 +2,17 @@ Combat Effects are integral to designing comprehensive Abilities.
 
 # Types of Combat Effects
 
-- [`AddPhaseEffect`](#Add-Phase-Effect)
+- `AddPhaseEffect`
     - When triggered, this effect adds a specific phase to the current turn.
-- `RemovePhaseEffect`
+- [`RemovePhaseEffect`](#Remove-Phase-Effect)
     - When triggered, this effect removes a specific phase from the current turn.
 - `DispelCombatEffect`
     - When triggered, this effect removes all other Effects of a given class.
-- `FlatResourceEffect`
+- [`FlatResourceEffect`](#Flat-Resource-Effect)
     - When triggered, this effect increases or decreases a combat resource by the given amount
 - `LevelResourceEffect`
     - When triggered, this effect increases or decreases a combat resource proportional to the player's level
-- `ProportionalResourceEffect`
+- [`ProportionalResourceEffect`](#Proportional-Resource-Effect)
     - When triggered, this effect increases or decreases a combat resource by a percentage of its maximum value
 
 ## Combat Effect Properties
@@ -36,6 +36,8 @@ Note that these fields may appear in any order within the actual JSON object. Al
 Now that you know which effects are available, and what each of their fields do, lets view some examples and learn how to make your own.
 
 ## Examples
+
+### Proportional Resource Effect
 
 If you'd like to increase an entity's Health by 10% for three turns, you would use a Proportional Resource Effect.
 
@@ -65,7 +67,7 @@ Note that this doesn't reduce Health by 50% of its *current* value, it reduces i
 
 31 + (100 * -0.50) = 31 - 50 = -19. Since Combat Resources cannot have negative values, Health is then set to 0.  
 
-***
+### Flat Resource Effect
 
 Say you want to create a Combat Effect that simulates a burn. One way of doing this would be to hurt the owner of the Combat Effect by 10 Health every turn. Flat Resource Effect is the perfect fit for this situation. Here's an example:
 
@@ -81,7 +83,7 @@ Say you want to create a Combat Effect that simulates a burn. One way of doing t
 This effect triggers during its owner's Pre-Action phase for five turns, reducing its owner's Health by 10 each time it triggers.
 
 
-***
+### Remove Phase Effect
 
 Perhaps you've created an Ability that stuns its target. You can accomplish this by giving the Ability a Remove Phase Effect.
 
@@ -99,5 +101,3 @@ Notice that is Combat Effect skips its owner's Action Phase.
 This effect triggers one time. It removes the Action phase from its owner's turn. This means that the turn this effect triggers, its owner cannot make a choice for what to do during its turn--effectively what being stunned would do.
 
 NOTE that in order for this to work, the effect has to trigger *before* the Action phase--after all, removing the phase after you've passed through it would not accomplish anything.
-
-### Add Phase Effect
