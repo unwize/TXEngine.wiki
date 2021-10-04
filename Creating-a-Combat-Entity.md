@@ -19,7 +19,7 @@ Creating Combat Entities is not very hard--unlike Abilities, they don't contain 
     - An array of strings. Each String should be formatted as an id-quantity pair. For example, for an item with id 13 and quantity 5, the string would be `"13,5"`.
 - `equipment_ids` (Array) (`[]`)
     - An array of ints. Each int should correspond to the ID of a piece of Equipment. Be aware that you may only include a maximum of one Equipment of each slot type.
-- `combat_xp_yield` (int) (`1`)
+- `combat_xp_yield` (int) (`0`)
     - The amount of XP dropped by the Entity when killed. Must be positive.
 - `speed` (int) (`1`)
     - Higher speed equates to earlier execution in turn order. Must be positive. &
