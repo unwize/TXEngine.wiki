@@ -8,7 +8,7 @@ Creating Combat Entities is not very hard--unlike Abilities, they don't contain 
 - `resources` (Array)
     - An array of Strings. These strings should be formatted as a String-int pair. These values correspond to Resource Name-Resource Max. For example, if the resource was Health and had a maximum value of 100, the String would be `"Health,100"`.
 - `abilities` (Array)
-    - An array of ints. These ints represent corresponding ability ids. Abilities explained here.
+    - An array of Strings corresponding to defined JSON ability names. For how to define an ability click here.
 - `combat_xp_yield` (int)
     - The amount of XP dropped by the Entity when killed. Must be positive.
 
