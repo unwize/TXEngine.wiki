@@ -31,6 +31,8 @@ Combat Effects are integral to designing comprehensive Abilities.
 - `properties` (Array)
     - An array of strings. The contents of this array will vary from Combat Effect to Combat Effect. For more information, refer to the wiki entry of the specific Combat Effect you'd like to implement.
 
+Note that these fields may appear in any order within the actual JSON object. Also note that the value adjacent to each listed field is its default value and is applied whenever that field is omitted.
+
 Now that you know which effects are available, and what each of their fields do, lets view some examples and learn how to make your own.
 
 ## Examples
