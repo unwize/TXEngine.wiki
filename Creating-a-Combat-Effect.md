@@ -2,7 +2,7 @@ Combat Effects are integral to designing comprehensive Abilities.
 
 # Types of Combat Effects
 
-- [`AddPhaseEffect`](###-Add-Phase-Effect)
+- [`AddPhaseEffect`](#-Add-Phase-Effect)
     - When triggered, this effect adds a specific phase to the current turn.
 - `RemovePhaseEffect`
     - When triggered, this effect removes a specific phase from the current turn.
@@ -100,4 +100,4 @@ This effect triggers one time. It removes the Action phase from its owner's turn
 
 NOTE that in order for this to work, the effect has to trigger *before* the Action phase--after all, removing the phase after you've passed through it would not accomplish anything.
 
-### Add Phase Effect
+# Add Phase Effect
