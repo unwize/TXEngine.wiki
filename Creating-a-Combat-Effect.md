@@ -17,8 +17,15 @@ Combat Effects are integral to designing comprehensive Abilities.
 
 ## Combat Effect Properties
 
+### Required Properties
+
 - `class_name` (String)
     - The type of Combat Effect you're creating. Note that you may **not** include spaces in this field. For example, `DispelCombatEffect`.
+- `properties` (Array)
+    - An array of strings. The contents of this array will vary from Combat Effect to Combat Effect. For more information, refer to the wiki entry of the specific Combat Effect you'd like to implement.
+
+### Optional Properties
+
 - `duration` (int) (`-1`)
     - The number of turns that the Combat Effect should trigger before being removed. If you want the Combat Effect to last forever, set this value to `-1`.
 - `trigger_phase` (String) (`POST_ACTION`)
@@ -28,8 +35,7 @@ Combat Effects are integral to designing comprehensive Abilities.
     - The message to be printed whenever this effect triggers
 - `cleanup_message` (String) (`""`)
     - The message to be printed whenever this effect reaches its maximum number of triggers.
-- `properties` (Array)
-    - An array of strings. The contents of this array will vary from Combat Effect to Combat Effect. For more information, refer to the wiki entry of the specific Combat Effect you'd like to implement.
+
 
 Note that these fields may appear in any order within the actual JSON object. Also note that the value adjacent to each listed field is its default value and is applied whenever that field is omitted.
 
