@@ -1,8 +1,8 @@
 # Types of Items
 
-- 'items'
-- 'consumables'
-- 'equipment'
+- `items`
+- `consumables`
+- `equipment`
 
 ## Properties of Items
 
