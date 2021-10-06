@@ -41,8 +41,6 @@ Combat Effects are integral to designing comprehensive Abilities.
 - These fields may appear in any order within the actual JSON object.
 - The value adjacent to each listed field is its default value and is applied whenever that field is omitted.
 
-Now that you know which effects are available, and what each of their fields do, lets view some examples and learn how to make your own.
-
 # Examples
 
 ### Proportional Resource Effect
