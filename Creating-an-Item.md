@@ -20,7 +20,7 @@
 
 ## Unique Properties of Consumables
 
-**Note: Consumables contains all properties of items in addition to their unique properties.**
+**Important Note: Consumables contains all properties of items in addition to their unique properties.**
 
 ### Required Properties
 
@@ -28,7 +28,7 @@
 
 ## Unique Properties of Equipment
 
-**Note: Consumables contains all properties of items in addition to their unique properties.**
+**Important Note: Consumables contains all properties of items in addition to their unique properties.**
 
 ### Required Properties
 
