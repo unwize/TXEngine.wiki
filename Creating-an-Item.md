@@ -18,36 +18,20 @@
 - `value`
 - `maxStacks`
 
-## Properties of Consumables
+## Unique Properties of Consumables
 
 ### Required Properties
 
-- `type`
-- `id`
-- `name`
-- `description`
-
-### Optional Properties
-
-- `value`
-- `maxStacks`
 - `effects`
 
-## Properties of Equipment
+## Unique Properties of Equipment
 
 ### Required Properties
 
-- `type`
-- `id`
-- `name`
-- `description`
-- `equipment type`
-
+- `equipment_type`
 
 ### Optional Properties
 
-- `value`
-- `maxStacks`
 - `damage`
 - `defense`
 - `tag_resistances`
