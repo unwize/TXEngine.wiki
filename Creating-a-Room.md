@@ -17,7 +17,7 @@
 
 - `class_name` (String)
 - `menu_name` (String)
-- `properties` (Array) (`[]`)
+- `properties` (Array)
 
 ### Optional Properties
 
