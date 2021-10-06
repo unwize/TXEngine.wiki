@@ -1,20 +1,20 @@
 # Types of Items
 
 - `items`
- - base item type, often used on materials
+    - base item type, often used on materials
 - `consumables`
- - consumables can be used in combat and perform some action on use
+    - consumables can be used in combat and perform some action on use
 - `equipment`
- - equipment is assigned to slots and provide passive bonuses
+    - equipment is assigned to slots and provide passive bonuses
 
 ## Properties of Items
 
 ### Required Properties
 
 - `type` (String)
- - `items``consumables``equipment`
+    - `items``consumables``equipment`
 - `id` (int)
- - Each item must have a unique id to be properly referenced
+    - Each item must have a unique id to be properly referenced
 - `name` (String)
 - `description` (String)
 
