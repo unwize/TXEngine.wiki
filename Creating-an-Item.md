@@ -13,7 +13,7 @@
 
 - `type` (String)
     - The type of the item as listed above.
-    - Available types of items are: `items` `consumables` `equipment`
+    - Available types of items are: `items`, `consumables`, `equipment`
 - `id` (int)
     - Each item must have a unique id to be properly referenced.
 - `name` (String)
@@ -35,6 +35,7 @@
 ### Required Properties
 
 - `effects` (Array)
+    - The effects array many only contain Combat Effect elements. For more information on how to write a Combat Effect with JSON, see here.
 
 ## Unique Properties of Equipment
 
@@ -43,12 +44,16 @@
 ### Required Properties
 
 - `equipment_type` (String)
+    - Available equipment types are:`"WEAPON"`, `"HEAD"`, `"CHEST"`, `"HANDS"`, `"LEGS"`, `"FEET"`, `"RING"`, `"NECKLACE"`
 
 ### Optional Properties
 
 - `damage` (int) (`0`)
+    - Flat damage increase on all abilities inflicted by item's user while equipped
 - `defense` (int) (`0`)
+    - Flat damage decrease on all abilities inflicted on item's user while equipped
 - `tag_resistances` (Array) (`[]`)
+    - Ratio damage multiplier on specified ability types inflicted on item's user while equipped. 
 - `abilities` (Array) (`[]`)
 - `requirements` (Array) (`[]`)
 - `combat_effects` (Array) (`[]`)
