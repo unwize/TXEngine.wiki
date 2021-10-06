@@ -28,7 +28,7 @@
 
 Note that these fields may appear in any order within the actual JSON object. Also note that the value adjacent to each listed field is its default value and is applied whenever that field is omitted.
 
-## Examples
+### Examples
 
 Here are some examples for how to write an Ability using JSON. These examples demonstrate the basics of how to design a simple Ability.
 
