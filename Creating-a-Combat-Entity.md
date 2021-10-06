@@ -30,8 +30,9 @@ Creating Combat Entities is not very hard--unlike Abilities, they don't contain 
 - `level` (int) (`1`)
     - Must be greater than zero.
 
-Note that these fields may appear in any order within the actual JSON object.
-Also note that the value adjacent to each listed field is its default value and is applied whenever that field is omitted.
+### Notes
+- These fields may appear in any order within the actual JSON object.
+- The value adjacent to each listed field is its default value and is applied whenever that field is omitted.
 
 # Examples
 
