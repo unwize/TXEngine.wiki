@@ -16,7 +16,9 @@
 - `id` (int)
     - Each item must have a unique id to be properly referenced
 - `name` (String)
+    - The name of the item
 - `description` (String)
+    - The description of the item
 
 ### Optional Properties
 
