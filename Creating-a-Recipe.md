@@ -2,14 +2,14 @@
 
 ### Required Properties
 
-- `id`
-- `ingredients`
-- `products`
+- `id` (int)
+- `ingredients` (int)
+- `products` (String)
 
 
 ### Optional Properties
 
-- `requirements`
-- `events`
+- `requirements` (Array) (`[]`)
+- `events` (Array) (`[]`)
 
 # Examples
