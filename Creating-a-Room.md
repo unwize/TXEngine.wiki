@@ -17,13 +17,13 @@
 
 - `class_name` (String)
 - `menu_name` (String)
+- `properties` (Array) (`[]`)
 
 ### Optional Properties
 
 - `text` (String) (`""`)
 - `hidden` (boolean) (`false`)
 - `unlocked_index` (int) (`-1`)
-- `properties` (Array) (`[]`)
 - `requirements` (Array) (`[]`)
 
 ### Notes
