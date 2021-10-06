@@ -53,7 +53,8 @@
 - `defense` (int) (`0`)
     - Flat damage decrease on all abilities inflicted on item's user while equipped
 - `tag_resistances` (Array) (`[]`)
-    - Ratio damage multiplier on specified ability types inflicted on item's user while equipped. 
+    - Ratio damage multiplier on specified ability types inflicted on item's user while equipped.
+    - All Strings in the tag_resistances array must be formatted specifically like so `"<ability_type>,<ratio>"` without the <>. For example, `"Health,50"`.
 - `abilities` (Array) (`[]`)
 - `requirements` (Array) (`[]`)
 - `combat_effects` (Array) (`[]`)
