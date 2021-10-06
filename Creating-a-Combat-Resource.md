@@ -1,5 +1,9 @@
 # Properties of Combat Resources
 
+### Primary Resource
+
+- `primaryResource`
+
 ### Required Properties
 
 - `resourceName`
