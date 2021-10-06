@@ -2,14 +2,14 @@
 
 ### Required Properties
 
-- 'id'
-- 'ingredients'
-- 'products'
+- `id`
+- `ingredients`
+- `products`
 
 
 ### Optional Properties
 
-- 'requirements'
-- 'events'
+- `requirements`
+- `events`
 
 # Examples
