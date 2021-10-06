@@ -12,18 +12,21 @@
 ### Required Properties
 
 - `type` (String)
-    - `items``consumables``equipment`
+    - The type of the item as listed above.
+    - Available types of items are: `items` `consumables` `equipment`
 - `id` (int)
-    - Each item must have a unique id to be properly referenced
+    - Each item must have a unique id to be properly referenced.
 - `name` (String)
-    - The name of the item
+    - The name of the item.
 - `description` (String)
-    - The description of the item
+    - The description of the item.
 
 ### Optional Properties
 
 - `value` (int) (`0`)
+    - The monetary value of the item.
 - `maxStacks` (int) (`1`)
+    - The max number of this item that can be held in one slot.
 
 ## Unique Properties of Consumables
 
