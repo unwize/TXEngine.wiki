@@ -19,8 +19,8 @@
 
 ### Optional Properties
 
-- `events` (Array)
-- `targets` (int)
+- `events` (Array) (`[]`)
+- `targets` (int) (`-1`)
 
 # Examples
 
