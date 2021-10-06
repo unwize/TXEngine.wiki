@@ -2,25 +2,25 @@
 
 ## Conversation Layer Required Properties
 
-- `id`
-- `modules`
+- `id` (int)
+- `modules` (Array)
 
 ## Modules Layer Required Properties
 
-- `id`
-- `npc_text`
-- `options`
+- `id` (int)
+- `npc_text` (String)
+- `options` (Array)
 
 ## Options Layer Properties
 
 ### Required Properties
 
-- `menu_text`
+- `menu_text` (String)
 
 ### Optional Properties
 
-- `events`
-- `targets`
+- `events` (Array)
+- `targets` (int)
 
 # Examples
 
