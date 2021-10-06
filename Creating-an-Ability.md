@@ -26,7 +26,9 @@
     - The resource_cost array may only contain strings. 
     - All Strings in the resource_cost array must be formatted specifically like so `"<resource_name>,<quantity>"` without the <>. For example, `"Health,50"`.
 
-Note that these fields may appear in any order within the actual JSON object. Also note that the value adjacent to each listed field is its default value and is applied whenever that field is omitted.
+### Notes
+- These fields may appear in any order within the actual JSON object.
+- The value adjacent to each listed field is its default value and is applied whenever that field is omitted.
 
 # Examples
 
