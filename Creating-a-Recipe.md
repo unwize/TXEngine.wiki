@@ -2,7 +2,7 @@
 
 ### Required Properties
 
-
-
 ### Optional Properties
+
+# Examples
 
