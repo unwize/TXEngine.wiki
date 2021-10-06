@@ -1,2 +1,8 @@
-# Recipe Properties
+# Properties of Recipies
+
+### Required Properties
+
+
+
+### Optional Properties
 
