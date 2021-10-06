@@ -10,5 +10,5 @@
 - [Conversations](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Conversation)
 - [Items](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-an-Item)
 - [Recipes](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Recipe)
-- [Rooms](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Rooms)
+- [Rooms](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Room)
 - [Skills](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Skill)
