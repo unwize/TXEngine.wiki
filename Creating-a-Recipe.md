@@ -2,7 +2,14 @@
 
 ### Required Properties
 
+- 'id'
+- 'ingredients'
+- 'products'
+
+
 ### Optional Properties
 
-# Examples
+- 'requirements'
+- 'events'
 
+# Examples
