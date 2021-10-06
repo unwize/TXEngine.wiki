@@ -2,26 +2,26 @@
 
 ### Required Properties
 
-- `name`
-- `description`
+- `name` (String)
+- `description` (String)
 
 ### Optional Properties
 
-- `level`
-- `xp`
-- `level_up_xp`
-- `level_ratio`
-- `level_up_events`
+- `level` (int) (`-1`)
+- `xp` (int) (`0`)
+- `level_up_xp` (int) (`100`)
+- `level_ratio` (int) (`1.5`)
+- `level_up_events` (Array) (`[]`)
 
 ## Properties of Level Up Events
 
 ### Required Properties
 
-- `level`
+- `level` (int)
 
 ### Optional Properties
 
-- `events`
+- `events` (Array) (`[]`)
 
 # Examples
 
