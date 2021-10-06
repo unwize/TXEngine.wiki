@@ -9,6 +9,6 @@
 - Combat Resources
 - Conversations
 - Items
-- Recipes
+- [Recipes](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Recipe)
 - Rooms
 - Skills
