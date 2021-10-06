@@ -8,15 +8,15 @@
 
 ### Required Properties
 
-- `type`
-- `id`
-- `name`
-- `description`
+- `type` (String)
+- `id` (int)
+- `name` (String)
+- `description` (String)
 
 ### Optional Properties
 
-- `value`
-- `maxStacks`
+- `value` (int) (`0`)
+- `maxStacks` (int) (`1`)
 
 ## Unique Properties of Consumables
 
@@ -24,7 +24,7 @@
 
 ### Required Properties
 
-- `effects`
+- `effects` (Array)
 
 ## Unique Properties of Equipment
 
@@ -32,16 +32,16 @@
 
 ### Required Properties
 
-- `equipment_type`
+- `equipment_type` (String)
 
 ### Optional Properties
 
-- `damage`
-- `defense`
-- `tag_resistances`
-- `abilities`
-- `requirements`
-- `combat_effects`
+- `damage` (int) (`0`)
+- `defense` (int) (`0`)
+- `tag_resistances` (Array) (`[]`)
+- `abilities` (Array) (`[]`)
+- `requirements` (Array) (`[]`)
+- `combat_effects` (Array) (`[]`)
 
 # Examples
 
