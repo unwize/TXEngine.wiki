@@ -41,7 +41,7 @@ Note that these fields may appear in any order within the actual JSON object. Al
 
 Now that you know which effects are available, and what each of their fields do, lets view some examples and learn how to make your own.
 
-## Examples
+# Examples
 
 ### Proportional Resource Effect
 
