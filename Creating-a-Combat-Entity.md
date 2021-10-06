@@ -33,7 +33,7 @@ Creating Combat Entities is not very hard--unlike Abilities, they don't contain 
 Note that these fields may appear in any order within the actual JSON object.
 Also note that the value adjacent to each listed field is its default value and is applied whenever that field is omitted.
 
-## Examples
+# Examples
 
 Here are some examples for JSON Combat Entities. We'll start with something simple.
 
