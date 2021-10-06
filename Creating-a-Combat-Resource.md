@@ -1,17 +1,17 @@
 # Properties of Combat Resources
 
-### Primary Resource
+### Primary Required Resource
 
-- `primaryResource`
+- `primaryResource` (String) (`"Health"`)
 
 ### Required Properties
 
-- `resourceName`
-- `maxValue`
+- `resourceName` (String)
+- `maxValue` (int)
 
 ### Optional Properties
 
-- `value`
+- `value` (int) (maxValue)
 
 # Examples
 
