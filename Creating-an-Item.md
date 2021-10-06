@@ -4,7 +4,7 @@
 - 'consumables'
 - 'equipment'
 
-## Properties of All Items
+## Properties of Items
 
 ### Required Properties
 
