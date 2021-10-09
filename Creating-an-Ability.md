@@ -18,11 +18,11 @@
 
 - `damage` (int) (`0`)
     - The amount of damage an ability deals.
-- `effects` (array)  (`[]`)
+- `effects` (Array[Combat Effect])  (`[]`)
     - The effects array many only contain Combat Effect elements. For more information on how to write a Combat Effect with JSON, see here.
-- `requirements` (array)  (`[]`)
+- `requirements` (Array[Requirement])  (`[]`)
     - The requirements array may only contain Requirement elements. For more information on how to write a Requirement with JSON, see here.
-- `resource_cost` (array)  (`[]`)
+- `resource_cost` (Array[String])  (`[]`)
     - The resource_cost array may only contain strings. 
     - All Strings in the resource_cost array must be formatted specifically like so `"<resource_name>,<quantity>"` without the <>. For example, `"Health,50"`.
 
