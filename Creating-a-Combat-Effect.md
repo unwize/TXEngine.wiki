@@ -21,7 +21,7 @@ Combat Effects are integral to designing comprehensive Abilities.
 
 - `class_name` (String)
     - The type of Combat Effect you're creating. Note that you may **not** include spaces in this field. For example, `DispelCombatEffect`.
-- `properties` (Array)
+- `properties` (Array[String])
     - An array of strings. The contents of this array will vary from Combat Effect to Combat Effect. For more information, refer to the wiki entry of the specific Combat Effect you'd like to implement.
 
 ### Optional Properties
