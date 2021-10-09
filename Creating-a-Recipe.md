@@ -9,8 +9,8 @@
 
 ### Optional Properties
 
-- `requirements` (Array) (`[]`)
-- `events` (Array) (`[]`)
+- `requirements` (Array[Requirement]) (`[]`)
+- `events` (Array[Event]) (`[]`)
 
 ### Notes
 - These fields may appear in any order within the actual JSON object.
