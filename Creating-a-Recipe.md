@@ -3,12 +3,11 @@
 ### Required Properties
 
 - `id` (int)
-- `ingredients` (int)
-- `products` (String)
-
 
 ### Optional Properties
 
+- `ingredients` (int)
+- `products` (String)
 - `requirements` (Array[Requirement]) (`[]`)
 - `events` (Array[Event]) (`[]`)
 
