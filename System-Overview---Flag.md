@@ -1,0 +1,1 @@
+The Flag System allows designers to arbitrarily set and read boolean flags. Currently, flags can only be set using Events, but they can be read in a variety of situations, primarily through the Integration System's FlagRequirement class.
