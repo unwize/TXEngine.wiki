@@ -39,11 +39,12 @@
 
 ## Unique Properties of Equipment
 
-**Important Note: Consumables contains all properties of items in addition to their unique properties.**
+**Important Note: Equipment contains all properties of items in addition to their unique properties.**
 
 ### Required Properties
 
 - `equipment_type` (String)
+    - Equipment type determines which slot the item occupies on a character
     - Available equipment types are:`"WEAPON"`, `"HEAD"`, `"CHEST"`, `"HANDS"`, `"LEGS"`, `"FEET"`, `"RING"`, `"NECKLACE"`
 
 ### Optional Properties
@@ -56,8 +57,11 @@
     - Ratio damage multiplier on specified ability types inflicted on item's user while equipped.
     - All Strings in the tag_resistances array must be formatted specifically like so `"<ability_type>,<ratio>"` without the <>. For example, `"Health,50"`.
 - `abilities` (Array) (`[]`)
+    - The abilities array many only contain Ability elements. For more information on how to write an Ability with JSON, see here.
 - `requirements` (Array) (`[]`)
+    - The requirements array many only contain Requirement elements. For more information on how to write a Requirement  with JSON, see here.
 - `combat_effects` (Array) (`[]`)
+    - The combat_effects array many only contain Combat Effect elements. For more information on how to write a Combat Effect with JSON, see here.
 
 ### Notes
 - These fields may appear in any order within the actual JSON object.
