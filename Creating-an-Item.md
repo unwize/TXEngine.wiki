@@ -35,7 +35,7 @@
 ### Required Properties
 
 - `effects` (Array)
-    - The effects array many only contain Combat Effect elements. For more information on how to write a Combat Effect with JSON, see here.
+    - The effects array many only contain (Non-Combat) Effect elements. For more information on how to write an Effect with JSON, see here.
 
 ## Unique Properties of Equipment
 
