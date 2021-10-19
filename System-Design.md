@@ -14,7 +14,7 @@ The current list of *Systems* is:
     - TXEngine supports a full-fledged Crating System. A *Recipe* accepts one or more *ingredients* and produces one or more *products*.
 - [Event](https://github.com/SlappedWithSilence/TXEngine/wiki/System-Overview---Event)
     - The Event system allows game designers to trigger any number of useful in-game occurrences such as giving the player an item, restoring health, or setting a Flag.
-- Flag
+- [Flag](https://github.com/SlappedWithSilence/TXEngine/wiki/System-Overview---Flag)
     - The Flag system is pretty bare-bones; it allows a designer to set an arbitrary collection of flags and read them. Many other Systems make use of the Flag System.
 - Integration
     - The Integration System is not one that the player interacts with much. It is mainly a tool to allow designers to easily and consistently set requirements for a wide variety of in-game scenarios. This includes barring the player from using certain equipment until a certain skill level is met, preventing the player from entering a Room without first setting a Flag, and much more.
