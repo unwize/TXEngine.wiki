@@ -26,3 +26,21 @@ It is possible for a Combat Entity to learn an ability temporarily by equipping 
 
 ## Combat Effects
 
+Combat Effects are flexible tools that allow Abilities to create all sorts of in-game scenarios. For example, and Ability that burns the enemy for multiple turns would use a Combat Effect to do that.
+
+Combat Effects have two major properties:
+
+- Trigger Phase
+- Duration
+
+A Combat Effect's trigger phase determines at what point in a turn it will trigger. A Combat Effect's duration determines how many times it may trigger before it is removed from the entity that it is assigned to. A Combat Effect may also have no duration, which means it last forever.
+
+There are several types of Combat Effects.
+- AddPhaseEffect
+- DispelCombatEffect
+- FlatResourceEffect
+- LevelResourceEffect
+- ProportionalResourceEffect
+- RemovePhaseEffect 
+
+Learn more about Combat Effects [here](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Combat-Effect)
