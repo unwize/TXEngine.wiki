@@ -1,6 +1,6 @@
 # Properties of an Event
 
-## Required Properties
+### Required Properties
 
 - `class_name` (String)
 - `properties` (Array)
