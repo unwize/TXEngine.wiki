@@ -13,7 +13,7 @@
 
 ## Requirement Examples
 
-# Creating a Requirement
+# Creating an Event
 
 ## Properties of an Event
 
