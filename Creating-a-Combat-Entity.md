@@ -20,7 +20,7 @@ Creating Combat Entities is not very hard--unlike Abilities, they don't contain 
     - This string gets printed at the start of combat.
 - `closing_dialog` (String) (`""`)
     - This string gets printed at the end of combat. &
-- `inventory` (Array[String]) (`[]`)
+- `inventory` (Array[_String_]) (`[]`)
     - An array of strings. Each String should be formatted as an id-quantity pair. For example, for an item with id 13 and quantity 5, the string would be `"13,5"`.
 - `equipment_ids` (Array[_int_]) (`[]`)
     - Each int in this array should correspond to the ID of a piece of Equipment. Be aware that you may only include a maximum of one Equipment of each slot type.
