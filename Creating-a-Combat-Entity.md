@@ -5,9 +5,9 @@ Creating Combat Entities is not very hard--unlike Abilities, they don't contain 
 - `id` (int)
     - The ID of the Combat Entity. This must be unique.
 - `name` (String)
-- `resources` (Array[String])
+- `resources` (Array[_String_])
     - An array of Strings. These strings should be formatted as a String-int pair. These values correspond to Resource Name-Resource Max. For example, if the resource was Health and had a maximum value of 100, the String would be `"Health,100"`.
-- `abilities` (Array[String])
+- `abilities` (Array[_String_])
     - An array of Strings corresponding to defined JSON ability names.
     - [What is an Ability?](https://github.com/SlappedWithSilence/TXEngine/wiki/System-Overview---Ability#the-ability-system)
     - [How to define a JSON ability?](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-an-Ability)
@@ -22,8 +22,8 @@ Creating Combat Entities is not very hard--unlike Abilities, they don't contain 
     - This string gets printed at the end of combat. &
 - `inventory` (Array[String]) (`[]`)
     - An array of strings. Each String should be formatted as an id-quantity pair. For example, for an item with id 13 and quantity 5, the string would be `"13,5"`.
-- `equipment_ids` (Array[int]) (`[]`)
-    - An array of ints. Each int should correspond to the ID of a piece of Equipment. Be aware that you may only include a maximum of one Equipment of each slot type.
+- `equipment_ids` (Array[_int_]) (`[]`)
+    - Each int in this array should correspond to the ID of a piece of Equipment. Be aware that you may only include a maximum of one Equipment of each slot type.
 - `speed` (int) (`0`)
     - Higher speed equates to earlier execution in turn order. Must be positive.
     - _Recommendation: if you want your player to always go first, set player speed property to 1 and don't set any other entity speed._
