@@ -4,7 +4,6 @@
 # JSON Formatting Guide
 
 - [Abilities](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-an-Ability)
-- [Combat Effects](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Combat-Effect)
 - [Combat Entities](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Combat-Entity)
 - [Combat Resources](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Combat-Resource)
 - [Conversations](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Conversation)
@@ -12,3 +11,6 @@
 - [Recipes](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Recipe)
 - [Rooms](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Room)
 - [Skills](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Skill)
+    - [Combat Effects](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Combat-Effect)
+    - [Event](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-an-Event)
+    - [Requirement](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Requirement)
