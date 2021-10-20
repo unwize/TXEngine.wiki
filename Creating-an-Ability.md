@@ -18,9 +18,9 @@
 - `damage` (int) (`0`)
     - The amount of damage an ability deals.
 - `effects` (Array[_Combat Effect_])  (`[]`)
-    - The effects array may only contain Combat Effect elements. For more information on how to write a Combat Effect with JSON, see [Combat Effects](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures#Types-of-Combat-Effects).
+    - The effects array may only contain Combat Effect elements. For more information on how to write a Combat Effect with JSON, see [Combat Effect](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures#Creating-a-Combat-Effect).
 - `requirements` (Array[_Requirement_])  (`[]`)
-    - The requirements array may only contain Requirement elements. For more information on how to write a Requirement with JSON, see here.
+    - The requirements array may only contain Requirement elements. For more information on how to write a Requirement with JSON, see [Requirement](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures#Creating-a-Requirement).
 - `resource_cost` (Array[_String_])  (`[]`)
     - All Strings in the resource_cost array must be formatted specifically like so `"<resource_name>,<quantity>"` without the <>. For example, `"Health,50"`.
 
