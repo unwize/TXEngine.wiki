@@ -11,8 +11,4 @@
 - [Recipes](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Recipe)
 - [Rooms](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Room)
 - [Skills](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Skill)
-
-## Common JSON Formats 
-- [Combat Effects](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Combat-Effect#Examples)
-- [Event](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-an-Event)
-- [Requirement](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Requirement)
+- [Creating Common JSON Structures](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures)
