@@ -1,33 +1,38 @@
-# Properties of a Requirement
+# Creating a Requirement
+
+## Properties of a Requirement
 
 ### Required Properties
 
 - `class_name` (String)
 - `properties` (Array)
 
-### Notes
+##### Notes
 - These fields may appear in any order within the actual JSON object.
 - The value adjacent to each listed field is its default value and is applied whenever that field is omitted.
 
-# Requirement Examples
+## Requirement Examples
 
-# Properties of an Event
+# Creating a Requirement
+
+## Properties of an Event
 
 ### Required Properties
 
 - `class_name` (String)
 - `properties` (Array)
 
-### Notes
+##### Notes
 - These fields may appear in any order within the actual JSON object.
 - The value adjacent to each listed field is its default value and is applied whenever that field is omitted.
 
-# Event Examples
+## Event Examples
 
+# Creating a Combat Effect
 
 Combat Effects are integral to designing comprehensive Abilities. 
 
-# Types of Combat Effects
+## Types of Combat Effects
 
 - `AddPhaseEffect`
     - When triggered, this effect adds a specific phase to the current turn.
@@ -42,16 +47,16 @@ Combat Effects are integral to designing comprehensive Abilities.
 - [`ProportionalResourceEffect`](#Proportional-Resource-Effect)
     - When triggered, this effect increases or decreases a combat resource by a percentage of its maximum value
 
-## Combat Effect Properties
+### Combat Effect Properties
 
-### Required Properties
+#### Required Properties
 
 - `class_name` (String)
     - The type of Combat Effect you're creating. Note that you may **not** include spaces in this field. For example, `DispelCombatEffect`.
 - `properties` (Array[String])
     - An array of strings. The contents of this array will vary from Combat Effect to Combat Effect. For more information, refer to the wiki entry of the specific Combat Effect you'd like to implement.
 
-### Optional Properties
+#### Optional Properties
 
 - `duration` (int) (`-1`)
     - The number of turns that the Combat Effect should trigger before being removed. If you want the Combat Effect to last forever, set this value to `-1`.
@@ -64,13 +69,13 @@ Combat Effects are integral to designing comprehensive Abilities.
     - The message to be printed whenever this effect reaches its maximum number of triggers.
 
 
-### Notes
+##### Notes
 - These fields may appear in any order within the actual JSON object.
 - The value adjacent to each listed field is its default value and is applied whenever that field is omitted.
 
-# Examples
+## Examples
 
-### Proportional Resource Effect
+#### Proportional Resource Effect
 
 If you'd like to increase an entity's Health by 10% for three turns, you would use a Proportional Resource Effect.
 
@@ -116,7 +121,7 @@ Say you want to create a Combat Effect that simulates a burn. One way of doing t
 This effect triggers during its owner's Pre-Action phase for five turns, reducing its owner's Health by 10 each time it triggers.
 
 
-### Remove Phase Effect
+#### Remove Phase Effect
 
 Perhaps you've created an Ability that stuns its target. You can accomplish this by giving the Ability a Remove Phase Effect.
 
