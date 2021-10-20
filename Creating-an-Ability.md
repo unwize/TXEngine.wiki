@@ -14,7 +14,7 @@
     - use_text strings have some special formatting available. For example, if you would like to include the name of the entity that is casting the Ability in the use text, simply put `{CASTER}`  there. Similarly, if you would like to place the target's name in the use text, you can put `{TARGET}` into your `use_text` field.
 
 ### Optional Properties
-[Combat Effects](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating Common JSON Structures)
+[Combat Effects](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures#Types-of-Combat-Effects)
 - `damage` (int) (`0`)
     - The amount of damage an ability deals.
 - `effects` (Array[_Combat Effect_])  (`[]`)
