@@ -12,21 +12,21 @@ Requirements are responsible for creating all sorts of in-game scenarios. For ex
 
 ## Types of Requirements
 
-- ConsumeItemRequirement (List<Items>)
+- ConsumeItemRequirement (List of Items)
     - Returns true if the user has each specific item and agrees to have them removed from their inventory.
     - Useful for using a key to unlock a door, consume a specific item to use an ability, etc.
 
 - FlagRequirement (Flag Name)
     - Returns true if the specific Flag is set to true.
 
-- ItemRequirement (List<Items>)
+- ItemRequirement (List of Items)
     - Returns true if the user has all of the specific items in their inventory.
 
 - LevelRequirement (Required Level)
     - Returns true if the user's Primary Skill has a level greater-than or equal-to the specified level.
 
-- ResourceRequirement (List<Resource, Required Quantity)
+- ResourceRequirement (List of Resource Name, Required Quantity)
     - Returns true if the player has a quantity of each specified resource that is greater-than or equal-to the respectively specified quantities. For example, A ResourceRequirement may specify Health:40 and Stamina:50. The user must have 40 or more Health **and** 50 or more Stamina for the Requirement to return true.
 
-- SkillLevelRequirement (List<Skill, Required Level)
+- SkillLevelRequirement (List of Skill Name, Required Level)
     - Returns true if each specified Skill has a sufficient level
