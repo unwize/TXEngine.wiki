@@ -11,4 +11,4 @@
 - [Recipes](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Recipe)
 - [Rooms](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Room)
 - [Skills](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Skill)
-- [Creating Common JSON Structures](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures)
+- [Common JSON Structures](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures)
