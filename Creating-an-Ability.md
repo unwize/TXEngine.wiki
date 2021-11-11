@@ -163,7 +163,7 @@ Lupine Form deals -1000 damage to self and costs 1 Stamina from its caster. It h
     {
       "target_mode" : "SELF",
       "name" : "Lupine Form",
-      "description" : "Caster accepts the moon's corruption. Use all Mana to cleanse all effects and restore Health to maximum temporarily.",
+      "description" : "Accept the moon's corruption. Use all Mana to cleanse all effects and restore Health temporarily to maximum.",
       "use_text" : "Red stained fur sprouts violently from under {CASTER}'s skin. {CASTER} is reborn a lycan. (+100% Health)",
       "damage" : -1000,
       "effects" : [
@@ -179,7 +179,7 @@ Lupine Form deals -1000 damage to self and costs 1 Stamina from its caster. It h
           "class_name" : "ProportionalResourceEffect",
           "duration"  : 8,
           "trigger_phase" : "POST_ACTION",
-          "trigger_message" : "{OWNER} bleeds both body and soul. (Health -.125%)(Mana -100%)",
+          "trigger_message" : "{OWNER} bleeds both body and soul. (Health -12.5%)(Mana -100%)",
           "cleanup_message" : "",
           "properties": ["Health,-0.125", "Mana,-1"]
         }
