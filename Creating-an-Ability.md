@@ -31,7 +31,7 @@
 
 # Examples
 
-Here are some examples for how to write an Ability using JSON. These examples demonstrate the basics of how to design a simple Ability.
+Here are some examples for how to write an Ability using JSON. These examples demonstrate the basics of how to design an Ability.
 
 - [Simplest Ability](#Simplest-Ability)
   - [Collapsed](#Simplest-Ability)
