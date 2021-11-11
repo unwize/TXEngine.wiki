@@ -42,6 +42,7 @@ Here are some examples for how to write an Ability using JSON. These examples de
 - [Intermediate Abilities](#Intermediate-Abilities)
   - [Combat Effect](#Combat-Effect)
   - [Requirement](#Requirement)
+- [Advanced Abilities](#Advanced-Abilities)
 
 ## Simplest Ability
 
@@ -127,9 +128,9 @@ Optical Pat-Down can target any entity in Combat and deals 30 damage to that ent
           "class_name" : "ProportionalResourceEffect",
           "duration"  : 1,
           "trigger_phase" : "PRE_ACTION",
-          "trigger_message" : "{OWNER} gains the energy to act after being audibly misjudged. (Stamina +10)",
+          "trigger_message" : "{OWNER} gains the energy to act after being audibly misjudged. (Stamina +10%)",
           "cleanup_message" : "",
-          "properties": ["Stamina", "0.10"]
+          "properties": ["Stamina,0.10"]
         }
       ],
       "resource_cost" : ["Stamina,10"]
@@ -143,10 +144,9 @@ Rock Shot deals 7 damage to its target and costs 2 Stamina from its caster. It h
     {
       "target_mode" : "SINGLE_HOSTILE",
       "name" : "Rock Shot",
-      "description" : "The throws a stone at the target with pin-point precision.",
+      "description" : "Throw a stone at the target with pin-point precision.",
       "use_text" : "{CASTER} forcefully throws a rock at {TARGET}.",
       "damage" : 7,
-      "effects" : [],
       "requirements" : [
         {
           "class_name" : "ItemRequirement",
@@ -154,4 +154,41 @@ Rock Shot deals 7 damage to its target and costs 2 Stamina from its caster. It h
         }
       ],
       "resource_cost" : ["Stamina,2"]
+    }
+
+## Advanced Abilities
+
+Lupine Form deals -1000 damage to self and costs 1 Stamina from its caster. It has two Combat Effects: 1: cleanse all combat effects. 2: lose 10% of Health, 100% of Stamina, 100% of Mana. It has one Requirement: it can only be used while the Full Moon flag is set. In the Test Environment no entity has over 1000 health so taking -1000 damage should restore any entity to Max Health.
+
+    {
+      "target_mode" : "SELF",
+      "name" : "Lupine Form",
+      "description" : "Caster accepts the moon's corruption. Use all Mana to cleanse all effects and restore Health to maximum temporarily.",
+      "use_text" : "Red stained fur sprouts violently from under {CASTER}'s skin. {CASTER} is reborn a lycan. (+100% Health)",
+      "damage" : -1000,
+      "effects" : [
+        {
+          "class_name" : "DispelCombatEffect",
+          "duration"  : 1,
+          "trigger_phase" : "POST_ACTION",
+          "trigger_message" : "{OWNER} is no longer effected by anything from before Lupine Form",
+          "cleanup_message" : "",
+          "properties": [---------------------------------]
+        },
+        {
+          "class_name" : "ProportionalResourceEffect",
+          "duration"  : 8,
+          "trigger_phase" : "POST_ACTION",
+          "trigger_message" : "{OWNER} bleeds both body and soul. (Health -.125%)(Mana -100%)",
+          "cleanup_message" : "",
+          "properties": ["Health,-0.125", "Mana,-1"]
+        }
+      ],
+      "requirements" : [
+        {
+          "class_name" : "FlagRequirement",
+          "properties" : ["Full Moon"]
+        }
+      ],
+      "resource_cost" : ["Mana,1"]
     }
