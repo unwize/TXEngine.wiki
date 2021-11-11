@@ -27,63 +27,94 @@
 ### Notes
 - These fields may appear in any order within the actual JSON object.
 - The value adjacent to each listed field is its default value and is applied whenever that field is omitted.
+- In the event that the caster does not have enough resources to pay for the ability cost, the ability will not be chosen.
 
 # Examples
 
 Here are some examples for how to write an Ability using JSON. These examples demonstrate the basics of how to design a simple Ability.
 
-Inversion can be used to target any entity in combat. It deals 90 damage and consume 90 Health and 10 Stamina when used. It has no Combat Effects and no Requirements.
+- [Simplest Ability](#Simplest-Ability)
+  - [Collapsed](#Simplest-Ability)
+  - [Expanded](#Expanded)
+- [Basic Abilities](#Basic-Abilities)
+  - [Damage](#Damage)
+  - [Resource Cost](#Resource-Cost)
+- [Intermediate Abilities](#Intermediate-Abilities)
+  - [Combat Effect](#Combat-Effect)
+  - [Requirement](#Requirement)
 
+## Simplest Ability
+
+This is the most basic ability that can be designed. When inspected, Splash's `description` text is displayed. When used, splash displays the `use_text`. It targets the user but does no damage to the user and doesn't apply any combat effect to the user because none are specified.
 
     {
-      "target_mode" : "SINGLE",
-      "name" : "Inversion",
-      "description" : "Converts the user's life force into raw energy, damaging the target.",
-      "use_text" : "{CASTER} drains away its life forcing, hurling it at {TARGET}",
-      "damage" : 90,
-      "effects" : [],
-      "requirements" : [],
-      "resource_cost" : ["Health,90", "Stamina,10"]
+      "name" : "Splash",
+      "target_mode" : "SELF",
+      "description" : "Splash a bit of water, do nothing.",
+      "use_text" : "{CASTER} flicks a small amount of water into the air, nobody seams to notice."
     }
 
-***
-
-Smack can target any hostile entity. It deals 100 damage and consumes 1 Stamina when used. Smack has no Combat Effects and no Requirements.
+##### Expanded
+This splash is the expanded version of the above splash, it functions identically. `damage` `effects` `requirements` and `resource_cost` are all optional parameters and have default values that match the values listed below.
 
     {
-      "target_mode" : "SINGLE_HOSTILE",
+      "name" : "Splash",
+      "target_mode" : "SELF",
+      "description" : "Splash a bit of water, do nothing.",
+      "use_text" : "{CASTER} flicks a small amount of water into the air, nobody seams to notice.",
+      "damage" : 0,
+      "effects" : [],
+      "requirements" : [],
+      "resource_cost" : []
+    }
+
+## Basic Abilities
+
+##### Damage
+
+Smack can target exactly one entity hostile to the caster. It deals 100 damage.
+
+    {
       "name" : "Smack",
+      "target_mode" : "SINGLE_HOSTILE",
       "description" : "The target 'finna catch these hands'",
       "use_text" : "{CASTER} smacks {TARGET} so hard it alters {TARGET}'s DNA.",
-      "damage" : 100,
-      "effects" : [],
-      "requirements" : [],
-      "resource_cost" : ["Stamina,1"]
+      "damage" : 100
     }
 
+##### Resource Cost
 
-***
-
-Blast automatically targets all hostiles simultaneously. It deals 100 damage to all targets. Blast has no Combat Effects and no Requirements. Using Blast consumes 50 Mana from the caster.
+Blast targets all hostiles simultaneously. It deals 100 damage to each target and costs 50 Mana from the caster.
 
     {
-      "target_mode" : "ALL_HOSTILE",
       "name" : "Blast",
+      "target_mode" : "ALL_HOSTILE",
       "description" : "EXPLOOOOOOSION!",
       "use_text" : "{CASTER} annihilates all enemies with explosion magic, devastating the enemies.",
       "damage" : 100,
-      "effects" : [],
-      "requirements" : [],
       "resource_cost" : ["Mana,50"]
     }
 
-
 ***
 
-Now that you've gotten the hang of creating simple Abilities, lets take the next step and add some Combat Effects.
+Inversion can target exactly one entity from among all entities (this includes hostiles, allies, and self). It deals 90 damage and costs 90 Health and 10 Stamina from the caster.
 
+    {
+      "name" : "Inversion",
+      "target_mode" : "SINGLE",
+      "description" : "Converts the user's life force into raw energy, damaging the target.",
+      "use_text" : "{CASTER} drains away its life forcing, hurling it at {TARGET}",
+      "damage" : 90,
+      "resource_cost" : ["Health,90", "Stamina,10"]
+    }
 
-Optical Pat-Down can target any entity in Combat and deals 30 damage to that entity. Optical Pat-Down has no Requirements, but one Combat Effect. This Combat Effect lasts for one turn and restores 10% of the Effect's owner's Stamina.
+## Intermediate Abilities
+
+Now that you've gotten the hang of creating basic abilities, lets take the next step and add some Combat Effects.
+
+##### Combat Effect
+
+Optical Pat-Down can target any entity in Combat and deals 30 damage to that entity. Optical Pat-Down has one Combat Effect: Restores 10% of the effect's owner's Stamina for 1 turn. For more information on how to write a Combat Effect with JSON, see [Combat Effect](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures#Creating-a-Combat-Effect).
 
     {
       "target_mode" : "SINGLE",
@@ -101,14 +132,13 @@ Optical Pat-Down can target any entity in Combat and deals 30 damage to that ent
           "properties": ["Stamina", "0.10"]
         }
       ],
-      "requirements" : [],
       "resource_cost" : ["Stamina,10"]
     },
 
 
-***
+##### Requirement
 
-Rock Shot deals 7 damage to its target while consuming 2 Stamina from its caster. It has no Combat Effects, but one Requirement. Rock Shot may only be used if its caster has at least one item with ID of 1 in its inventory. In the test environment, the Item with ID on 1 is "Rock".
+Rock Shot deals 7 damage to its target and costs 2 Stamina from its caster. It has one Requirement: Rock Shot may only be used if its caster has at least one item with ID of 1 in its inventory. In the test environment, the Item with ID on 1 is "Rock". For more information on how to write a Requirement with JSON, see [Requirement](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures#Creating-a-Requirement). 
 
     {
       "target_mode" : "SINGLE_HOSTILE",
