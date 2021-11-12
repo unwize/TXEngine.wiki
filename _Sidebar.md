@@ -12,7 +12,7 @@
 - [Skills](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Skill)
 - [Common JSON Structures](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures)
 
-### Embedded JSON Structures
+##### Embedded JSON Structures
 - [Combat Effect](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Combat-Effect)
 - [Event](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-an-Event)
 - [Requirements](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Requirement)
