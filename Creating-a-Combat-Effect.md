@@ -30,7 +30,7 @@ Combat Effects are integral to designing comprehensive Abilities.
 
 - `duration` (int) (`-1`)
     - The number of turns that the Combat Effect should trigger before being removed. If you want the Combat Effect to last forever, set this value to `-1`.
-- `trigger_phase` (String) (`POST_ACTION`)
+- `trigger_phase` (String) (`ACTION`)
     - The phase in which this Effect should trigger on its owner's turn. 
     - Available trigger_phase options are: `TURN_START`, `PRE_ACTION`, `ACTION`, `POST_ACTION`, `END_OF_TURN`
 - `trigger_message` (String) (`""`)
@@ -109,3 +109,19 @@ Notice that is Combat Effect skips its owner's Action Phase.
 This effect triggers one time. It removes the Action phase from its owner's turn. This means that the turn this effect triggers, its owner cannot make a choice for what to do during its turn--effectively what being stunned would do.
 
 NOTE that in order for this to work, the effect has to trigger *before* the Action phase--after all, removing the phase after you've passed through it would not accomplish anything.
+
+    {
+      "name" : "Cleanse",
+      "target_mode" : "SINGLE_FRIENDLY",
+      "description" : "Remove all effects on target ally.",
+      "use_text" : "{CASTER} calls a shimmering light from above upon {TARGET}. {TARGET}'s ailments are cured.",
+      "effects" : [
+        {
+          "class_name" : "DispelCombatEffect",
+          "duration"  : 1,
+          "trigger_phase" : "ACTION",
+          "trigger_message" : "{OWNER} is no longer effected by anything from before Cleanse",
+          "properties": ["ProportionalResourceEffect"]
+        }
+      ]
+    }
