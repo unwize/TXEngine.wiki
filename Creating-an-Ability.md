@@ -180,73 +180,73 @@ The ability results in this 5 turn sequence.
 4. Set Mana to 0% and Health to 100%.
 5. Set Mana to 100% and Health to 0%.
 
-    {
-      "name" : "Lupine Form",
-      "target_mode" : "SELF",
-      "description" : "Accept the moon's corruption. Use all Mana and an extra action to restore Health temporarily to maximum.",
-      "use_text" : "Red stained fur sprouts violently from under {CASTER}'s skin. (lose 1 turn then gain +100% Health for 5 turns followed by instant death)",
-      "effects" : [
-        {
-          "class_name" : "RemovePhaseEffect",
-          "duration"  : 2,
-          "trigger_phase" : "ACTION",
-          "trigger_message" : "{OWNER} is unaffected by status effects while adjusting to transformation",
-          "cleanup_message" : "{OWNER} is reborn a lycan",
-          "properties": ["POST_ACTION"]
-        },
-        {
-          "class_name" : "ProportionalResourceEffect",
-          "duration"  : 7,
-          "trigger_phase" : "END_OF_TURN",
-          "trigger_message" : "",
-          "cleanup_message" : "",
-          "properties": ["Mana,1"]
-        },        {
-          "class_name" : "ProportionalResourceEffect",
-          "duration"  : 5,
-          "trigger_phase" : "POST_ACTION",
-          "trigger_message" : "",
-          "cleanup_message" : "",
-          "properties": ["Mana,-1"]
-        },
-        {
-          "class_name" : "ProportionalResourceEffect",
-          "duration"  : 5,
-          "trigger_phase" : "POST_ACTION",
-          "trigger_message" : "",
-          "cleanup_message" : "{OWNER}'s transformation breaks",
-          "properties": ["Health,-1"]
-        },
-        {
-          "class_name" : "ProportionalResourceEffect",
-          "duration"  : 4,
-          "trigger_phase" : "POST_ACTION",
-          "trigger_message" : "",
-          "cleanup_message" : "{OWNER}'s transformation weakens",
-          "properties": ["Health,1"]
-        }
-      ],
-      "requirements" : [
-        {
-          "class_name" : "FlagRequirement",
-          "properties" : ["Full Moon"]
-        }
-      ],
-      "resource_cost" : ["Mana,1"]
-    }
+`    {`
+      `"name" : "Lupine Form",`
+      `"target_mode" : "SELF",`
+      `"description" : "Accept the moon's corruption. Use all Mana and an extra action to restore Health temporarily to maximum.",`
+      `"use_text" : "Red stained fur sprouts violently from under {CASTER}'s skin. (lose 1 turn then gain +100% Health for 5 turns followed by instant death)",`
+      `"effects" : [`
+        `{`
+          `"class_name" : "RemovePhaseEffect",`
+          `"duration"  : 2,`
+          `"trigger_phase" : "ACTION",`
+          `"trigger_message" : "{OWNER} is unaffected by status effects while adjusting to transformation",`
+          `"cleanup_message" : "{OWNER} is reborn a lycan",`
+          `"properties": ["POST_ACTION"]`
+        `},`
+        `{`
+          `"class_name" : "ProportionalResourceEffect",`
+          `"duration"  : 7,`
+          `"trigger_phase" : "END_OF_TURN",`
+          `"trigger_message" : "",`
+          `"cleanup_message" : "",`
+          `"properties": ["Mana,1"]`
+        `},        {`
+          `"class_name" : "ProportionalResourceEffect",`
+          `"duration"  : 5,`
+          `"trigger_phase" : "POST_ACTION",`
+          `"trigger_message" : "",`
+          `"cleanup_message" : "",`
+          `"properties": ["Mana,-1"]`
+        `},`
+        `{`
+          `"class_name" : "ProportionalResourceEffect",`
+          `"duration"  : 5,`
+          `"trigger_phase" : "POST_ACTION",`
+          `"trigger_message" : "",`
+          `"cleanup_message" : "{OWNER}'s transformation breaks",`
+          `"properties": ["Health,-1"]`
+        `},`
+        `{`
+          `"class_name" : "ProportionalResourceEffect",`
+          `"duration"  : 4,`
+          `"trigger_phase" : "POST_ACTION",`
+          `"trigger_message" : "",`
+          `"cleanup_message" : "{OWNER}'s transformation weakens",`
+          `"properties": ["Health,1"]`
+        `}`
+      `],`
+      `"requirements" : [`
+        `{`
+          `"class_name" : "FlagRequirement",`
+          `"properties" : ["Full Moon"]`
+        `}`
+      `],`
+      `"resource_cost" : ["Mana,1"]`
+    `}`
 
-    {
-      "name" : "Cleanse",
-      "target_mode" : "SINGLE_FRIENDLY",
-      "description" : "Remove all effects on target ally.",
-      "use_text" : "{CASTER} calls a shimmering light from above upon {TARGET}. {TARGET}'s ailments are cured.",
-      "effects" : [
-        {
-          "class_name" : "DispelCombatEffect",
-          "duration"  : 1,
-          "trigger_message" : "{OWNER} is no longer effected by anything from before Cleanse",
-          "properties": ["ProportionalResourceEffect"]
-        }
-      ],
-      "resource_cost" : ["Mana,20"]
-    }
+    `{`
+      `"name" : "Cleanse",`
+      `"target_mode" : "SINGLE_FRIENDLY",`
+      `"description" : "Remove all effects on target ally.",`
+      `"use_text" : "{CASTER} calls a shimmering light from above upon {TARGET}. {TARGET}'s ailments are cured.",`
+      `"effects" : [`
+        `{`
+          `"class_name" : "DispelCombatEffect",`
+          `"duration"  : 1,`
+          `"trigger_message" : "{OWNER} is no longer effected by anything from before Cleanse",`
+          `"properties": ["ProportionalResourceEffect"]`
+        `}`
+      `],`
+      `"resource_cost" : ["Mana,20"]`
+    `}`
