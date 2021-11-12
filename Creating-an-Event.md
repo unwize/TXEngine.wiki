@@ -1,8 +1,6 @@
-# Creating an Event
+# Properties of an Event
 
-## Properties of an Event
-
-### Required Properties
+## Required Properties
 
 - `class_name` (String)
 - `properties` (Array)
@@ -11,4 +9,4 @@
 - These fields may appear in any order within the actual JSON object.
 - The value adjacent to each listed field is its default value and is applied whenever that field is omitted.
 
-## Event Examples
+# Event Examples
