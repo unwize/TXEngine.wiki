@@ -161,30 +161,28 @@ Rock Shot deals 7 damage to its target and costs 2 Stamina from its caster. It h
 
 ##### Order of Operations
 
-Lupine Form targets self and costs 1 Mana from its caster. It has one Requirement: it can only be used while the Full Moon flag is set. It has five Combat Effects:
-1. Skip the POST_ACTION phase of next turn for target.
-2. Decrease Mana to 0% for 7 turns (at each END_OF_TURN phase).
-3. Increase Mana to 100% for 5 turns (at each POST_ACTION phase).
-4. Decrease Health to 0% for 5 turns (at each POST_ACTION phase).
-5. Increase Health to 100% for 4 turns (at each POST_ACTION phase).
+Lupine Form targets self and costs 1 Mana from its caster. It has one Requirement: it can only be used while the Full Moon flag is set. It has four Combat Effects:
+1. Skip the next two turns' POST_ACTION phases (triggers on each ACTION phase).
+2. Increase Mana to 0% (triggers on ACTION phase).
+3. Decrease Health to 0% for 3 turns (triggers on each POST_ACTION phase).
+4. Increase Health to 100% for 2 turns (triggers on each POST_ACTION phase).
 
+- If a phase is skipped for any number of turns effects that would trigger during that phase are delayed for that many turns
 - Effects that trigger in the same phase of an entity's turn resolve in order of first applied.
-- An entity cannot die until health is checked at the end of the phase.
-- If an entity dies in a prior phase following phases do not execute
-- If a phase is skipped effects that would trigger during that phase do not trigger
+- An entity cannot die until health is checked at the end of the turn.
 
 The ability results in this 5 turn sequence.
 1. Cast Lupine Form, Skip POST_ACTION phase, and set Mana to 0%.
-2. Skip POST_ACTION phase and set Mana to 0%.
-3. Set Mana to 0% and Health to 100%.
-4. Set Mana to 0% and Health to 100%.
-5. Set Mana to 100% and Health to 0%.
+2. Skip POST_ACTION phase
+3. Set Health to 100%.
+4. Set Health to 100%.
+5. Set Health to 0%.
 
     {
       "name" : "Lupine Form",
       "target_mode" : "SELF",
-      "description" : "Accept the moon's corruption. Use all Mana and an extra action to restore Health temporarily to maximum.",
-      "use_text" : "Red stained fur sprouts violently from under {CASTER}'s skin. (lose 1 turn then gain +100% Health for 5 turns followed by instant death)",
+      "description" : "Use all Mana to get two turns of effect slowing followed by two turns of Max Health followed by death.",
+      "use_text" : "Red stained fur sprouts violently from under {CASTER}'s skin. (+effect slowing, +100% Health in 2 turns, and death in 5 turns)",
       "effects" : [
         {
           "class_name" : "RemovePhaseEffect",
@@ -196,21 +194,14 @@ The ability results in this 5 turn sequence.
         },
         {
           "class_name" : "ProportionalResourceEffect",
-          "duration"  : 7,
-          "trigger_phase" : "END_OF_TURN",
-          "trigger_message" : "",
-          "cleanup_message" : "",
-          "properties": ["Mana,1"]
-        },        {
-          "class_name" : "ProportionalResourceEffect",
-          "duration"  : 5,
-          "trigger_phase" : "POST_ACTION",
+          "duration"  : 1,
+          "trigger_phase" : "ACTION",
           "trigger_message" : "",
           "cleanup_message" : "",
           "properties": ["Mana,-1"]
         },        {
           "class_name" : "ProportionalResourceEffect",
-          "duration"  : 5,
+          "duration"  : 3,
           "trigger_phase" : "POST_ACTION",
           "trigger_message" : "",
           "cleanup_message" : "{OWNER}'s transformation breaks",
@@ -218,7 +209,7 @@ The ability results in this 5 turn sequence.
         },
         {
           "class_name" : "ProportionalResourceEffect",
-          "duration"  : 4,
+          "duration"  : 2,
           "trigger_phase" : "POST_ACTION",
           "trigger_message" : "",
           "cleanup_message" : "{OWNER}'s transformation weakens",
