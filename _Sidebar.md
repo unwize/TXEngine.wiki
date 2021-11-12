@@ -16,5 +16,5 @@
 - [Event](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-an-Event)
 - [Requirements](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-a-Requirement)
 
-# Designing You Game
+# Designing Your Game
 - [Common](https://github.com/SlappedWithSilence/TXEngine/wiki/Elements-to-add-into-Your-Game)
