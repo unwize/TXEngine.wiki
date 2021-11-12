@@ -16,7 +16,8 @@
 ### Optional Properties
 
 - `damage` (int) (`0`)
-    - The amount of damage an ability deals.
+    - The amount of damage an ability deals. 
+    - must be a non-negative
 - `effects` (Array[_Combat Effect_])  (`[]`)
     - The effects array may only contain Combat Effect elements. For more information on how to write a Combat Effect with JSON, see [Combat Effect](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures#Creating-a-Combat-Effect).
 - `requirements` (Array[_Requirement_])  (`[]`)
@@ -118,8 +119,8 @@ Now that you've gotten the hang of creating basic abilities, lets take the next 
 Optical Pat-Down can target any entity in Combat and deals 30 damage to that entity. Optical Pat-Down has one Combat Effect: Restores 10% of the effect's owner's Stamina for 1 turn. For more information on how to write a Combat Effect with JSON, see [Combat Effect](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures#Creating-a-Combat-Effect).
 
     {
-      "target_mode" : "SINGLE",
       "name" : "Optical Pat-Down",
+      "target_mode" : "SINGLE",
       "description" : "Assesses the HOSTILE with rough-shod accuracy.",
       "use_text" : "{CASTER} visually assesses {TARGET}... with questionable accuracy.",
       "damage" : 30,
@@ -142,8 +143,8 @@ Optical Pat-Down can target any entity in Combat and deals 30 damage to that ent
 Rock Shot deals 7 damage to its target and costs 2 Stamina from its caster. It has one Requirement: Rock Shot may only be used if its caster has at least one item with ID of 1 in its inventory. In the test environment, the Item with ID on 1 is "Rock". For more information on how to write a Requirement with JSON, see [Requirement](https://github.com/SlappedWithSilence/TXEngine/wiki/Creating-Common-JSON-Structures#Creating-a-Requirement). 
 
     {
-      "target_mode" : "SINGLE_HOSTILE",
       "name" : "Rock Shot",
+      "target_mode" : "SINGLE_HOSTILE",
       "description" : "Throw a stone at the target with pin-point precision.",
       "use_text" : "{CASTER} forcefully throws a rock at {TARGET}.",
       "damage" : 7,
@@ -158,30 +159,71 @@ Rock Shot deals 7 damage to its target and costs 2 Stamina from its caster. It h
 
 ## Advanced Abilities
 
-Lupine Form deals -1000 damage to self and costs 1 Stamina from its caster. It has two Combat Effects: 1: cleanse all combat effects. 2: lose 10% of Health, 100% of Stamina, 100% of Mana. It has one Requirement: it can only be used while the Full Moon flag is set. In the Test Environment no entity has over 1000 health so taking -1000 damage should restore any entity to Max Health.
+##### Order of Operations
+
+Lupine Form targets self and costs 1 Mana from its caster. It has one Requirement: it can only be used while the Full Moon flag is set. It has five Combat Effects:
+1. Skip the POST_ACTION phase of next turn for target.
+2. Decrease Mana to 0% for 7 turns (at each END_OF_TURN phase).
+3. Increase Mana to 100% for 5 turns (at each POST_ACTION phase).
+4. Decrease Health to 0% for 5 turns (at each POST_ACTION phase).
+5. Increase Health to 100% for 4 turns (at each POST_ACTION phase).
+
+- Effects that trigger in the same phase of an entity's turn resolve in order of first applied.
+- An entity cannot die until health is checked at the end of the phase.
+- If an entity dies in a prior phase following phases do not execute
+- If a phase is skipped effects that would trigger during that phase do not trigger
+
+The ability results in this 5 turn sequence.
+1. Cast Lupine Form, Skip POST_ACTION phase, and set Mana to 0%.
+2. Skip POST_ACTION phase and set Mana to 0%.
+3. Set Mana to 0% and Health to 100%.
+4. Set Mana to 0% and Health to 100%.
+5. Set Mana to 100% and Health to 0%.
 
     {
-      "target_mode" : "SELF",
       "name" : "Lupine Form",
-      "description" : "Accept the moon's corruption. Use all Mana to cleanse all effects and restore Health temporarily to maximum.",
-      "use_text" : "Red stained fur sprouts violently from under {CASTER}'s skin. {CASTER} is reborn a lycan. (+100% Health)",
-      "damage" : -1000,
+      "target_mode" : "SELF",
+      "description" : "Accept the moon's corruption. Use all Mana and an extra action to restore Health temporarily to maximum.",
+      "use_text" : "Red stained fur sprouts violently from under {CASTER}'s skin. (lose 1 turn then gain +100% Health for 5 turns followed by instant death)",
       "effects" : [
         {
-          "class_name" : "DispelCombatEffect",
-          "duration"  : 1,
-          "trigger_phase" : "POST_ACTION",
-          "trigger_message" : "{OWNER} is no longer effected by anything from before Lupine Form",
-          "cleanup_message" : "",
-          "properties": [---------------------------------]
+          "class_name" : "RemovePhaseEffect",
+          "duration"  : 2,
+          "trigger_phase" : "ACTION",
+          "trigger_message" : "{OWNER} is unaffected by status effects while adjusting to transformation",
+          "cleanup_message" : "{OWNER} is reborn a lycan",
+          "properties": ["POST_ACTION"]
         },
         {
           "class_name" : "ProportionalResourceEffect",
-          "duration"  : 8,
-          "trigger_phase" : "POST_ACTION",
-          "trigger_message" : "{OWNER} bleeds both body and soul. (Health -12.5%)(Mana -100%)",
+          "duration"  : 7,
+          "trigger_phase" : "END_OF_TURN",
+          "trigger_message" : "",
           "cleanup_message" : "",
-          "properties": ["Health,-0.125", "Mana,-1"]
+          "properties": ["Mana,1"]
+        },        {
+          "class_name" : "ProportionalResourceEffect",
+          "duration"  : 5,
+          "trigger_phase" : "POST_ACTION",
+          "trigger_message" : "",
+          "cleanup_message" : "",
+          "properties": ["Mana,-1"]
+        },
+        {
+          "class_name" : "ProportionalResourceEffect",
+          "duration"  : 5,
+          "trigger_phase" : "POST_ACTION",
+          "trigger_message" : "",
+          "cleanup_message" : "{OWNER}'s transformation breaks",
+          "properties": ["Health,-1"]
+        },
+        {
+          "class_name" : "ProportionalResourceEffect",
+          "duration"  : 4,
+          "trigger_phase" : "POST_ACTION",
+          "trigger_message" : "",
+          "cleanup_message" : "{OWNER}'s transformation weakens",
+          "properties": ["Health,1"]
         }
       ],
       "requirements" : [
@@ -191,4 +233,20 @@ Lupine Form deals -1000 damage to self and costs 1 Stamina from its caster. It h
         }
       ],
       "resource_cost" : ["Mana,1"]
+    }
+
+    {
+      "name" : "Cleanse",
+      "target_mode" : "SINGLE_FRIENDLY",
+      "description" : "Remove all effects on target ally.",
+      "use_text" : "{CASTER} calls a shimmering light from above upon {TARGET}. {TARGET}'s ailments are cured.",
+      "effects" : [
+        {
+          "class_name" : "DispelCombatEffect",
+          "duration"  : 1,
+          "trigger_message" : "{OWNER} is no longer effected by anything from before Cleanse",
+          "properties": ["ProportionalResourceEffect"]
+        }
+      ],
+      "resource_cost" : ["Mana,20"]
     }
