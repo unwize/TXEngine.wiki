@@ -28,8 +28,9 @@ Combat Effects are integral to designing comprehensive Abilities.
 
 ### Optional Properties
 
-- `duration` (int) (`-1`)
-    - The number of turns that the Combat Effect should trigger before being removed. If you want the Combat Effect to last forever, set this value to `-1`.
+- `duration` (int) (`1`)
+    - The number of turns that the Combat Effect should trigger before being removed.
+    - To make a Combat Effect last forever, set this value to `-1`.
 - `trigger_phase` (String) (`ACTION`)
     - The phase in which this Effect should trigger on its owner's turn. 
     - Available trigger_phase options are: `TURN_START`, `PRE_ACTION`, `ACTION`, `POST_ACTION`, `END_OF_TURN`
@@ -106,9 +107,13 @@ Perhaps you've created an Ability that stuns its target. You can accomplish this
 
 Notice that is Combat Effect skips its owner's Action Phase.
 
-This effect triggers one time. It removes the Action phase from its owner's turn. This means that the turn this effect triggers, its owner cannot make a choice for what to do during its turn--effectively what being stunned would do.
+This effect triggers once. It removes the Action phase from its owner's turn. This means that the turn this effect triggers, its owner cannot make a choice for what to do during its turn--effectively what being stunned would do.
 
 NOTE that in order for this to work, the effect has to trigger *before* the Action phase--after all, removing the phase after you've passed through it would not accomplish anything.
+
+### Dispel Comabt Effect
+
+Perhaps you would like to remove all other effects tied to a given character. Dispel Combat Effect is perfect for this job.
 
     {
       "name" : "Cleanse",
@@ -118,10 +123,71 @@ NOTE that in order for this to work, the effect has to trigger *before* the Acti
       "effects" : [
         {
           "class_name" : "DispelCombatEffect",
-          "duration"  : 1,
-          "trigger_phase" : "ACTION",
+          "trigger_phase": "TURN_START",
           "trigger_message" : "{OWNER} is no longer effected by anything from before Cleanse",
+          "properties": ["FlatResourceEffect"]
+        },
+        {
+          "class_name" : "DispelCombatEffect",
+          "trigger_phase": "TURN_START",
+          "properties": ["LevelResourceEffect"]
+        },
+        {
+          "class_name" : "DispelCombatEffect",
+          "trigger_phase": "TURN_START",
           "properties": ["ProportionalResourceEffect"]
+        },
+        {
+          "class_name" : "DispelCombatEffect",
+          "trigger_phase": "TURN_START",
+          "properties": ["AddPhaseEffect"]
+        },
+        {
+          "class_name" : "DispelCombatEffect",
+          "trigger_phase": "TURN_START",
+          "properties": ["RemovePhaseEffect"]
+        },
+        {
+          "class_name" : "DispelCombatEffect",
+          "trigger_phase": "TURN_START",
+          "properties": ["DispelCombatEffect"]
+        },
+        {
+          "class_name" : "DispelCombatEffect",
+          "trigger_phase": "ACTION",
+          "trigger_message" : "{OWNER} is no longer effected by anything from before Cleanse",
+          "properties": ["FlatResourceEffect"]
+        },
+        {
+          "class_name" : "DispelCombatEffect",
+          "trigger_phase": "ACTION",
+          "properties": ["LevelResourceEffect"]
+        },
+        {
+          "class_name" : "DispelCombatEffect",
+          "trigger_phase": "ACTION",
+          "properties": ["ProportionalResourceEffect"]
+        },
+        {
+          "class_name" : "DispelCombatEffect",
+          "trigger_phase": "ACTION",
+          "properties": ["AddPhaseEffect"]
+        },
+        {
+          "class_name" : "DispelCombatEffect",
+          "trigger_phase": "ACTION",
+          "properties": ["RemovePhaseEffect"]
+        },
+        {
+          "class_name" : "DispelCombatEffect",
+          "trigger_phase": "ACTION",
+          "properties": ["DispelCombatEffect"]
         }
       ]
     }
+
+This ability removes all effects from an entity as soon as possible then dispels itself.
+
+The first 6 effects dispel each group of combat effects on TURN_START phase, and the second group of 6 effects does the same but on ACTION phase. To trigger as soon as possible, the effect must be placed on the first phase after cast. Depending on whether the ability is cast on another or self the first phase can vary. When cast on another TURN_START phase is fastest but when cast on ACTION phase is fastest. Since Dispel Combat Effect can dispel even itself, the function will not repeat for whichever phase would happen second.
+
+Note: There is no duration because the default duration is `1`.
