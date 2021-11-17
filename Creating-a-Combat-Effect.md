@@ -111,7 +111,7 @@ This effect triggers once. It removes the Action phase from its owner's turn. Th
 
 NOTE that in order for this to work, the effect has to trigger *before* the Action phase--after all, removing the phase after you've passed through it would not accomplish anything.
 
-### Dispel Comabt Effect
+### Dispel Combat Effect
 
 Perhaps you would like to remove all other effects tied to a given character. Dispel Combat Effect is perfect for this job.
 
