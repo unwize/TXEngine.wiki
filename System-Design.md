@@ -1,6 +1,6 @@
 # TXEngine's Systems
 
-TXEngine can be viewed as a collection of *Systems*, each with their own *Elements*. *Systems* provide the core logic for how TXEngine stores data, while each System's *Elements* allow it to use said data.
+TXEngine can be viewed as a collection of *Systems*, each with their own *Elements*. Each System defines a discrete set of interactive elements. Each Element within a given System operates solely on the data owned by that System.
 
 The current list of *Systems* is:
 
@@ -28,10 +28,6 @@ The current list of *Systems* is:
     - TXEngine's Skills are very simple. A given TXEngine game may support any number of skills, each of which offers "level-up-events". These are essentially a collection of Events that trigger when the Skill reaches a certain level. A Skill may contain any number of level-up-events, but only one level-up-event for a given level.
 
 *Note that this list is subject to change.*
-
-Each of these Systems offer a discrete set of features. A System can only be a System if it offers functionality not found in any other System. This requirement exists to ensure that there is as little feature duplication as possible.
-
-Since each System has its own unique set of requirements in order to sustain its feature set, there is no rule that dictates what kinds of Elements a System must contain.
 
 
 
